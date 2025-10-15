@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="./js/ui.js"></script>
+     <script type="module" src="./js/header.js"></script>
+</head>
+<body>
+  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+      <div
+        class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4"
+      >
+        <!-- Logo / Brand -->
+        <a href="index.html" class="text-2xl font-bold text-blue-600"
+          >OnlineShop</a
+        >
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="index.html"
+            class="text-gray-700 hover:text-blue-600 transition"
+            >Home</a
+          >
+          <div
+            id="products-menu"
+            class="text-gray-700 hover:text-blue-600 transition relative"
+          >
+            Products
+            <div
+              id="dropdown"
+              class="absolute left-[-30px] p-[20px] mt-0 bg-white border rounded-lg shadow-md hidden z-10 w-[300px]"
+            >
+            <a href="products.html"><p class="font-semibold mb-2 cursor-pointer hover:text-blue-500">All</p></a>
+            <div id="categories-grid" class="grid grid-cols-2 gap-x-4 gap-y-2">
+          <!-- JS will fill categories here -->
+            </div>
+            </div>
+          </div>
+
+          <a href="#" class="text-gray-700 hover:text-blue-600 transition"
+            >About</a
+          >
+          <a href="#" class="text-gray-700 hover:text-blue-600 transition"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Cart / Icons -->
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-700 hover:text-blue-600 transition">
+            <span class="material-symbols-outlined"> shopping_cart </span>
+          </button>
+          <button
+            class="md:hidden text-gray-700 hover:text-blue-600 transition"
+          >
+            <span class="material-symbols-outlined"> menu_open </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <section class="max-w-[1200px] mx-auto px-4 py-10">
+  <h2 class="text-2xl font-bold text-center mb-8">All Products</h2>
+  <div 
+    id="products-container" 
+    class="flex max-w-[1200px] mx-auto flex-wrap items-center"
+  ></div>
+</section>
+
+</body>
+</html>

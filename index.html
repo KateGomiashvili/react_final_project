@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="./js/api.js"></script>
+    <script type="module" src="./js/index.js"></script>
+    <script src="./js/slider.js"></script>
+    <script type="module" src="./js/header.js"></script>
+  </head>
+  <body>
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+      <div
+        class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4"
+      >
+        <!-- Logo / Brand -->
+        <a href="index.html" class="text-2xl font-bold text-blue-600"
+          >OnlineShop</a
+        >
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="index.html"
+            class="text-gray-700 hover:text-blue-600 transition"
+            >Home</a
+          >
+          <div
+            id="products-menu"
+            class="text-gray-700 hover:text-blue-600 transition relative"
+          >
+            Products
+            <div
+              id="dropdown"
+              class="absolute left-[-30px] p-[20px] mt-0 bg-white border rounded-lg shadow-md hidden z-10 w-[300px]"
+            >
+              <a href="products.html"
+                ><p
+                  class="font-semibold mb-2 cursor-pointer hover:text-blue-500"
+                >
+                  All
+                </p></a
+              >
+              <div
+                id="categories-grid"
+                class="grid grid-cols-2 gap-x-4 gap-y-2"
+              >
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="text-gray-700 hover:text-blue-600 transition"
+            >About</a
+          >
+          <a href="#" class="text-gray-700 hover:text-blue-600 transition"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Cart / Icons -->
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-700 hover:text-blue-600 transition">
+            <span class="material-symbols-outlined">
+shopping_cart
+</span>
+          </button>
+          <button
+            class="md:hidden text-gray-700 hover:text-blue-600 transition"
+          >
+            <span class="material-symbols-outlined"> menu_open </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- <div class="relative w-full h-[60vh] overflow-hidden mx-auto mt-[75px]"> -->
+      <!-- Slides -->
+      <!-- <div class="mySlides hidden animate-fade relative h-full w-full">
+        <img
+          class="w-full h-full rounded-lg object-cover object-center"
+          src="./assets/images/360_F_347750203_GXv0FzGtXjEhAyyv68TaNzBpboULLSYR.jpg"
+          alt="Slide 1"
+        />
+        <div
+          class="absolute top-[50%] left-[30%] font-bold w-[40%] text-center"
+        >
+          <p class="text-4xl mb-[20px]">Glow Up Your Style – Explore Our Makeup Collection.</p>
+          <a class="bg-white rounded-lg w-auto p-[15px] cursor-pointer" href="/products.html?category=beauty">Learn more</a>
+        </div>
+      </div>
+
+      <div class="mySlides hidden animate-fade relative h-full">
+        <img
+          class="w-full h-full object-contain object-bottom rounded-lg"
+          src="./assets/images/360_F_508170187_4Oonk4IG8u9eyfwSUvTASkT8hl71vRX2.jpg"
+          alt="Slide 2"
+        />
+        <div
+          class="absolute top-[10%] left-[30%] font-bold w-[40%] text-center"
+        >
+          <p class="text-4xl mb-[20px]">Home Sweet Home – Furniture That Fits Your Life.</p>
+      
+      <a class="bg-white rounded-lg w-auto p-[15px] cursor-pointer" href="/products.html?category=furniture">Learn more</a>
+      </div>
+      </div>
+
+      <div class="mySlides hidden animate-fade relative h-full">
+        <img
+          class="w-full h-full object-cover rounded-lg object-center"
+          src="./assets/images/360_F_292087658_DcjJQHybeo1WYSnnw8dYd0BQnUbvpcDt.jpg"
+          alt="Slide 3"
+        />
+        <div
+          class="absolute top-[50%] left-[30%] font-bold w-[40%] text-center"
+        >
+        <p class="text-4xl mb-[20px]">A Whiff of Luxury – Fragrances That Captivate.</p>
+      
+      <a class="bg-white rounded-lg w-auto p-[15px] cursor-pointer" href="/products.html?category=fragrances">Learn more</a>
+        </div>
+      </div> -->
+
+      <!-- Next & Previous Buttons -->
+      <!-- <a
+        class="prev absolute top-1/2 -translate-y-1/2 left-0 text-white font-bold text-xl p-4 cursor-pointer rounded-r hover:bg-black/80 select-none"
+        onclick="plusSlides(-1)"
+        >&#10094;</a
+      >
+      <a
+        class="next absolute top-1/2 -translate-y-1/2 right-0 text-white font-bold text-xl p-4 cursor-pointer rounded-l hover:bg-black/80 select-none"
+        onclick="plusSlides(1)"
+        >&#10095;</a
+      >
+    </div> -->
+    <div class="relative w-full h-[60vh] md:h-[70vh] overflow-hidden mx-auto mt-[75px]">
+  <!-- Slide 1 -->
+  <div class="mySlides hidden animate-fade relative w-full h-full">
+    <img
+      class="w-full h-full object-cover rounded-lg"
+      src="./assets/images/360_F_347750203_GXv0FzGtXjEhAyyv68TaNzBpboULLSYR.jpg"
+      alt="Slide 1"
+    />
+    <div
+      class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center font-bold px-4 md:px-0 w-[80%] md:w-[50%]"
+    >
+      <p class="text-2xl md:text-4xl mb-4">Glow Up Your Style – Explore Our Makeup Collection.</p>
+      <a
+        class="bg-white text-gray-800 font-semibold rounded-lg px-6 py-3 inline-block hover:bg-gray-100 transition"
+        href="/products.html?category=beauty"
+        >Learn more</a
+      >
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="mySlides hidden animate-fade relative w-full h-full">
+    <img
+      class="w-full h-full object-cover rounded-lg"
+      src="./assets/images/360_F_508170187_4Oonk4IG8u9eyfwSUvTASkT8hl71vRX2.jpg"
+      alt="Slide 2"
+    />
+    <div
+      class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center font-bold px-4 md:px-0 w-[80%] md:w-[50%]"
+    >
+      <p class="text-2xl md:text-4xl mb-4">Home Sweet Home – Furniture That Fits Your Life.</p>
+      <a
+        class="bg-white text-gray-800 font-semibold rounded-lg px-6 py-3 inline-block hover:bg-gray-100 transition"
+        href="/products.html?category=furniture"
+        >Learn more</a
+      >
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="mySlides hidden animate-fade relative w-full h-full">
+    <img
+      class="w-full h-full object-cover rounded-lg"
+      src="./assets/images/360_F_292087658_DcjJQHybeo1WYSnnw8dYd0BQnUbvpcDt.jpg"
+      alt="Slide 3"
+    />
+    <div
+      class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center font-bold px-4 md:px-0 w-[80%] md:w-[50%]"
+    >
+      <p class="text-2xl md:text-4xl mb-4">A Whiff of Luxury – Fragrances That Captivate.</p>
+      <a
+        class="bg-white text-gray-800 font-semibold rounded-lg px-6 py-3 inline-block hover:bg-gray-100 transition"
+        href="/products.html?category=fragrances"
+        >Learn more</a
+      >
+    </div>
+  </div>
+
+  <!-- Navigation Arrows -->
+  <button
+    class="prev absolute top-1/2 -translate-y-1/2 left-2 md:left-4 text-white font-bold text-2xl p-2 md:p-4 rounded-r hover:bg-black/70 transition"
+    onclick="plusSlides(-1)"
+  >
+    &#10094;
+  </button>
+  <button
+    class="next absolute top-1/2 -translate-y-1/2 right-2 md:right-4 text-white font-bold text-2xl p-2 md:p-4 rounded-l hover:bg-black/70 transition"
+    onclick="plusSlides(1)"
+  >
+    &#10095;
+  </button>
+</div>
+
+    <!-- Dots -->
+    <div class="flex justify-center mt-4 space-x-2">
+      <span
+        class="dot h-[15px] w-[15px] bg-gray-400 rounded-full inline-block cursor-pointer transition-colors duration-300"
+        onclick="currentSlide(1)"
+      ></span>
+      <span
+        class="dot h-[15px] w-[15px] bg-gray-400 rounded-full inline-block cursor-pointer transition-colors duration-300"
+        onclick="currentSlide(2)"
+      ></span>
+      <span
+        class="dot h-[15px] w-[15px] bg-gray-400 rounded-full inline-block cursor-pointer transition-colors duration-300"
+        onclick="currentSlide(3)"
+      ></span>
+    </div>
+    <!-- tech categories -->
+    <!-- <section class="max-w-[1200px] mx-auto">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Tech Zone</h2>
+      <div
+        id="cat"
+        class="flex max-w-[1200px] mx-auto justify-between flex-wrap"
+      >
+        <a
+          href="/products.html?category=smartphones"
+          class="w-[30%] p-5 bg-[#d8f1ff] rounded-lg block hover:shadow-lg transition-shadow"
+        >
+          <img
+            class="w-1/3 mx-auto mb-4"
+            src="./assets/images/360_F_536888899_eNFzat8ZgPh9CCZOU6at2H0wKTfHShiu.jpg"
+            alt="Smartphone"
+          />
+          <p class="text-center font-semibold text-gray-700">Smartphones</p>
+        </a>
+        <a
+        href="/products.html?category=tablets"
+          class="w-[30%] p-5 bg-[#d8f1ff] rounded-lg block hover:shadow-lg transition-shadow">
+        
+          <img
+            class="w-[30%] block ml-auto"
+            src="./assets/images/360_F_318352053_SR4SYSUieglJRvK9vVAH6A2dN8el4TKN.jpg"
+          />
+          <p>Tablets</p>
+        
+        </a>
+        <a href="/products.html?category=laptops" class="w-[30%] p-[20px] bg-[#d8f1ff] rounded-lg hover:shadow-lg transition-shadow">
+          <img
+            class="w-[30%] block ml-auto"
+            src="./assets/images/360_F_222754719_paLfGKLvoDdHnskkMU8ZZ7vsQZNd3M2i.jpg"
+          />
+          <p>Laptops</p>
+        </div>
+      </a>
+    </section> -->
+    <section class="max-w-[1200px] mx-auto px-4 mt-10">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center md:text-left">
+    Tech Zone
+  </h2>
+  <div
+    id="cat"
+    class="flex flex-wrap justify-center md:justify-between gap-6"
+  >
+    <a
+      href="/products.html?category=smartphones"
+      class="flex flex-col items-center w-full sm:w-[48%] lg:w-[31%] p-6 bg-[#d8f1ff] rounded-lg hover:shadow-lg transition-all hover:-translate-y-1"
+    >
+      <img
+        class="w-1/3 mb-4"
+        src="./assets/images/360_F_536888899_eNFzat8ZgPh9CCZOU6at2H0wKTfHShiu.jpg"
+        alt="Smartphones"
+      />
+      <p class="font-semibold text-gray-700">Smartphones</p>
+    </a>
+
+    <a
+      href="/products.html?category=tablets"
+      class="flex flex-col items-center w-full sm:w-[48%] lg:w-[31%] p-6 bg-[#d8f1ff] rounded-lg hover:shadow-lg transition-all hover:-translate-y-1"
+    >
+      <img
+        class="w-1/3 mb-4"
+        src="./assets/images/360_F_318352053_SR4SYSUieglJRvK9vVAH6A2dN8el4TKN.jpg"
+        alt="Tablets"
+      />
+      <p class="font-semibold text-gray-700">Tablets</p>
+    </a>
+
+    <a
+      href="/products.html?category=laptops"
+      class="flex flex-col items-center w-full sm:w-[48%] lg:w-[31%] p-6 bg-[#d8f1ff] rounded-lg hover:shadow-lg transition-all hover:-translate-y-1"
+    >
+      <img
+        class="w-1/3 mb-4"
+        src="./assets/images/360_F_222754719_paLfGKLvoDdHnskkMU8ZZ7vsQZNd3M2i.jpg"
+        alt="Laptops"
+      />
+      <p class="font-semibold text-gray-700">Laptops</p>
+    </a>
+  </div>
+</section>
+
+    <!-- popular products -->
+    <!-- <section class="max-w-[1200px] mx-auto mt-[30px]">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Top Rated Products</h2>
+      <div
+        id="top"
+        class="flex max-w-[1200px] mx-auto justify-between flex-wrap"
+      ></div>
+    </section> -->
+    <section class="max-w-[1200px] mx-auto px-4 mt-12">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center md:text-left">
+    Top Rated Products
+  </h2>
+  <div
+    id="top"
+    class="flex flex-wrap justify-center md:justify-between gap-6"
+  >
+    <!-- JS will add top-rated products here -->
+  </div>
+</section>
+
+    <!-- <footer class="w-full bg-[#d8f1ff] py-[30px]">
+      <div class="max-w-[1200px] mx-auto flex justify-between items-center">
+        <div>
+          <a href="index.html" class="text-2xl font-bold text-blue-600"
+            >OnlineShop</a
+          >
+          <div>Online shop for everyone</div>
+        </div>
+        <div>
+          <div class="font-bold mb-[5px]">Quick links</div>
+          <a href="index.html"><p class="hover:text-blue-600 transition">Home</p></a>
+          <a href="products.html"><p class="hover:text-blue-600 transition">Shop</p></a>
+          <a href="about.html"><p class="hover:text-blue-600 transition">About</p></a>
+        </div>
+        <div>
+          <div class="font-bold mb-[5px]">Shop</div>
+          <a href="index.html"><p class="hover:text-blue-600 transition">Beauty</p></a>
+          <a href="products.html"><p class="hover:text-blue-600 transition">Furniture</p></a>
+          <a href="about.html"><p class="hover:text-blue-600 transition">Fregnance</p></a>
+        </div>
+        <div>
+          <div class="font-bold mb-[5px]">Help</div>
+          <a href="/"><p class="hover:text-blue-600 transition">FAQ's</p></a>
+          <a href="/"><p class="hover:text-blue-600 transition">Return Policy</p></a>
+          <a href="/"><p class="hover:text-blue-600 transition">Order status</p></a>
+        </div>
+      </div>
+    </footer> -->
+    <footer class="w-full bg-[#d8f1ff] py-[30px]">
+  <div
+    class="max-w-[1200px] mx-auto flex flex-col sm:flex-row flex-wrap justify-between items-start sm:items-center gap-8 px-6"
+  >
+    <div class="min-w-[200px]">
+      <a href="index.html" class="text-2xl font-bold text-blue-600">OnlineShop</a>
+      <div>Online shop for everyone</div>
+    </div>
+
+    <div class="min-w-[150px]">
+      <div class="font-bold mb-[5px]">Quick links</div>
+      <a href="index.html"><p class="hover:text-blue-600 transition">Home</p></a>
+      <a href="products.html"><p class="hover:text-blue-600 transition">Shop</p></a>
+      <a href="about.html"><p class="hover:text-blue-600 transition">About</p></a>
+    </div>
+
+    <div class="min-w-[150px]">
+      <div class="font-bold mb-[5px]">Shop</div>
+      <a href="index.html"><p class="hover:text-blue-600 transition">Beauty</p></a>
+      <a href="products.html"><p class="hover:text-blue-600 transition">Furniture</p></a>
+      <a href="about.html"><p class="hover:text-blue-600 transition">Fregnance</p></a>
+    </div>
+
+    <div class="min-w-[150px]">
+      <div class="font-bold mb-[5px]">Help</div>
+      <a href="/"><p class="hover:text-blue-600 transition">FAQ's</p></a>
+      <a href="/"><p class="hover:text-blue-600 transition">Return Policy</p></a>
+      <a href="/"><p class="hover:text-blue-600 transition">Order status</p></a>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
