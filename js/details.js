@@ -79,6 +79,41 @@ const idNumber = params.get("id");
 const product = await getProductById(idNumber);
 
 // --- HTML structure with Tailwind ---
+// product_box.innerHTML = `
+//   <div class="w-full md:w-1/2 flex flex-col items-center">
+//     <!-- Main Image -->
+//     <div class="relative w-full overflow-hidden rounded-xl">
+//       <img id="mainImage" 
+//            src="${product.images[0]}" 
+//            alt="${product.title}" 
+//            class="w-full h-[400px] object-cover rounded-xl transition-all duration-300" />
+
+//       <!-- Arrows -->
+//       <button id="prevBtn" 
+//         class="absolute top-1/2 left-3 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full hover:bg-black/70">
+//         &#10094;
+//       </button>
+//       <button id="nextBtn" 
+//         class="absolute top-1/2 right-3 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full hover:bg-black/70">
+//         &#10095;
+//       </button>
+//     </div>
+
+//     <!-- Thumbnail previews -->
+//     <div id="thumbContainer" 
+//          class="flex flex-wrap justify-center gap-3 mt-4">
+//     </div>
+//   </div>
+
+//   <div class="w-full md:w-1/2 flex flex-col gap-4 px-4">
+//     <h3 class="text-3xl font-semibold">${product.title}</h3>
+//     <p class="text-gray-600 text-lg">$${product.price}</p>
+//     <p class="text-gray-700">${product.description}</p>
+//     <p><span class="font-semibold">Brand:</span> ${product.brand}</p>
+//     <p><span class="font-semibold">Warranty:</span> ${product.warrantyInformation || "N/A"}</p>
+//   </div>
+// `;
+
 product_box.innerHTML = `
   <div class="w-full md:w-1/2 flex flex-col items-center">
     <!-- Main Image -->
@@ -86,7 +121,7 @@ product_box.innerHTML = `
       <img id="mainImage" 
            src="${product.images[0]}" 
            alt="${product.title}" 
-           class="w-full h-[400px] object-cover rounded-xl transition-all duration-300" />
+           class="w-full h-[250px] sm:h-[300px] md:h-[400px] object-cover rounded-xl transition-all duration-300" />
 
       <!-- Arrows -->
       <button id="prevBtn" 
@@ -105,7 +140,7 @@ product_box.innerHTML = `
     </div>
   </div>
 
-  <div class="w-full md:w-1/2 flex flex-col gap-4 px-4">
+  <div class="w-full md:w-1/2 flex flex-col gap-4 px-4 text-center md:text-left">
     <h3 class="text-3xl font-semibold">${product.title}</h3>
     <p class="text-gray-600 text-lg">$${product.price}</p>
     <p class="text-gray-700">${product.description}</p>
@@ -113,6 +148,7 @@ product_box.innerHTML = `
     <p><span class="font-semibold">Warranty:</span> ${product.warrantyInformation || "N/A"}</p>
   </div>
 `;
+
 
 // --- Image switching logic ---
 let currentIndex = 0;
