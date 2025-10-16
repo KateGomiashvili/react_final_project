@@ -1,88 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - OnlineShop</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#f9faff]">
-
-  <!-- Header -->
-  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-    <div class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4">
-      <a href="index.html" class="text-2xl font-bold text-blue-600">OnlineShop</a>
-      <nav class="hidden md:flex space-x-8">
-        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
-        <a href="products.html" class="text-gray-700 hover:text-blue-600 transition">Shop</a>
-        <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">About</a>
-        <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition font-semibold">Contact</a>
-      </nav>
-      <div class="flex items-center space-x-4">
-        <button class="text-gray-700 hover:text-blue-600 transition">
-          <span class="material-symbols-outlined">shopping_cart</span>
-        </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - OnlineShop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/global.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#f9faff]">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+      <div
+        class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4"
+      >
+        <a href="index.html" class="text-2xl font-bold text-blue-600"
+          >OnlineShop</a
+        >
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="index.html"
+            class="text-gray-700 hover:text-blue-600 transition"
+            >Home</a
+          >
+          <a
+            href="products.html"
+            class="text-gray-700 hover:text-blue-600 transition"
+            >Shop</a
+          >
+          <a
+            href="about.html"
+            class="text-gray-700 hover:text-blue-600 transition"
+            >About</a
+          >
+          <a
+            href="contact.html"
+            class="text-gray-700 hover:text-blue-600 transition font-semibold"
+            >Contact</a
+          >
+        </nav>
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-700 hover:text-blue-600 transition">
+            <span class="material-symbols-outlined">shopping_cart</span>
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main content -->
-  <main class="mt-[100px] max-w-[800px] mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold text-center text-blue-600 mb-8">Contact Us</h1>
-    
-    <p class="text-center text-gray-700 mb-8">
-      Have questions? We'd love to hear from you! Fill out the form below and we'll get back to you as soon as possible.
-    </p>
+    <main class="mt-[100px] max-w-[1200px] mx-auto px-4 py-12">
+      <h1 class="text-4xl font-bold text-center text-blue-600 mb-12">
+        Contact Us
+      </h1>
 
-    <form class="bg-white rounded-2xl shadow-md p-8 flex flex-col gap-6">
-      <div class="flex flex-col">
-        <label for="name" class="mb-2 font-semibold text-gray-700">Full Name</label>
-        <input type="text" id="name" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your name">
+      <div class="flex flex-col md:flex-row gap-10 items-start">
+        <!--  Contact Form -->
+        <form
+          class="bg-white rounded-2xl shadow-md p-8 flex-1 flex flex-col gap-6 w-full"
+        >
+          <h2 class="text-2xl font-semibold text-gray-800 mb-2">
+            Send us a message
+          </h2>
+
+          <div class="flex flex-col">
+            <label for="name" class="mb-2 font-semibold text-gray-700"
+              >Full Name</label
+            >
+            <input
+              type="text"
+              id="name"
+              placeholder="Your name"
+              class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+          </div>
+
+          <div class="flex flex-col">
+            <label for="email" class="mb-2 font-semibold text-gray-700"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              placeholder="Your email"
+              class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+          </div>
+
+          <div class="flex flex-col">
+            <label for="message" class="mb-2 font-semibold text-gray-700"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Your message"
+              class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+          >
+            Send Message
+          </button>
+        </form>
+
+        <!--Contact Info -->
+        <div class="bg-white rounded-2xl shadow-md p-8 flex-1 w-full">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">
+            Get in touch
+          </h2>
+
+          <div class="flex items-start gap-4 mb-6">
+            <span class="material-symbols-outlined text-blue-600 text-3xl"
+              >mail</span
+            >
+            <div>
+              <p class="font-semibold text-gray-800">Email</p>
+              <p class="text-gray-600">support@onlineshop.com</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 mb-6">
+            <span class="material-symbols-outlined text-blue-600 text-3xl"
+              >call</span
+            >
+            <div>
+              <p class="font-semibold text-gray-800">Phone</p>
+              <p class="text-gray-600">+1 234 567 890</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="material-symbols-outlined text-blue-600 text-3xl"
+              >location_on</span
+            >
+            <div>
+              <p class="font-semibold text-gray-800">Address</p>
+              <p class="text-gray-600">123 Main Street, City, Country</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </main>
 
-      <div class="flex flex-col">
-        <label for="email" class="mb-2 font-semibold text-gray-700">Email</label>
-        <input type="email" id="email" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your email">
+    <!-- Footer -->
+    <footer class="w-full bg-[#d8f1ff] py-[30px]">
+      <div
+        class="max-w-[1200px] mx-auto flex flex-col sm:flex-row flex-wrap justify-between items-start sm:items-center gap-8 px-6"
+      >
+        <div class="min-w-[200px]">
+          <a href="index.html" class="text-2xl font-bold text-blue-600"
+            >OnlineShop</a
+          >
+          <div>Online shop for everyone</div>
+        </div>
+
+        <div class="min-w-[150px]">
+          <div class="font-bold mb-[5px]">Quick links</div>
+          <a href="index.html"
+            ><p class="hover:text-blue-600 transition">Home</p></a
+          >
+          <a href="products.html"
+            ><p class="hover:text-blue-600 transition">Shop</p></a
+          >
+          <a href="about.html"
+            ><p class="hover:text-blue-600 transition">About</p></a
+          >
+        </div>
+
+        <div class="min-w-[150px]">
+          <div class="font-bold mb-[5px]">Shop</div>
+          <a href="products.html?category=beauty"
+            ><p class="hover:text-blue-600 transition">Beauty</p></a
+          >
+          <a href="products.html?category=furniture"
+            ><p class="hover:text-blue-600 transition">Furniture</p></a
+          >
+          <a href="products.html?category=fragrances"
+            ><p class="hover:text-blue-600 transition">Fregnance</p></a
+          >
+        </div>
+
+        <div class="min-w-[150px]">
+          <div class="font-bold mb-[5px]">Help</div>
+          <a href="/"><p class="hover:text-blue-600 transition">FAQ's</p></a>
+          <a href="/"
+            ><p class="hover:text-blue-600 transition">Return Policy</p></a
+          >
+          <a href="/"
+            ><p class="hover:text-blue-600 transition">Order status</p></a
+          >
+        </div>
       </div>
-
-      <div class="flex flex-col">
-        <label for="message" class="mb-2 font-semibold text-gray-700">Message</label>
-        <textarea id="message" rows="5" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your message"></textarea>
-      </div>
-
-      <button type="submit" class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition">
-        Send Message
-      </button>
-    </form>
-
-    <!-- Contact info -->
-    <div class="mt-12 text-center text-gray-700">
-      <p><span class="font-semibold">Email:</span> support@onlineshop.com</p>
-      <p><span class="font-semibold">Phone:</span> +1 234 567 890</p>
-      <p><span class="font-semibold">Address:</span> 123 Main Street, City, Country</p>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="w-full bg-[#d8f1ff] py-[30px] mt-12">
-    <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row flex-wrap justify-between items-start sm:items-center gap-8 px-6">
-      <div class="min-w-[200px]">
-        <a href="index.html" class="text-2xl font-bold text-blue-600">OnlineShop</a>
-        <div>Online shop for everyone</div>
-      </div>
-      <div class="min-w-[150px]">
-        <div class="font-bold mb-[5px]">Quick links</div>
-        <a href="index.html"><p class="hover:text-blue-600 transition">Home</p></a>
-        <a href="products.html"><p class="hover:text-blue-600 transition">Shop</p></a>
-        <a href="about.html"><p class="hover:text-blue-600 transition">About</p></a>
-      </div>
-      <div class="min-w-[150px]">
-        <div class="font-bold mb-[5px]">Help</div>
-        <a href="/"><p class="hover:text-blue-600 transition">FAQ's</p></a>
-        <a href="/"><p class="hover:text-blue-600 transition">Return Policy</p></a>
-      </div>
-    </div>
-  </footer>
-
-</body>
+    </footer>
+  </body>
 </html>

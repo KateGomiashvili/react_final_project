@@ -1,55 +1,59 @@
 import { getAllCategories } from "./api.js";
-document.addEventListener('DOMContentLoaded', async () => {
-  const dropdown = document.getElementById('dropdown');
-  const categoriesGrid = document.getElementById('categories-grid');
-  if (!dropdown || !categoriesGrid) return; // stop if header not found
 
-  async function loadCategories() {
-    try {
-      const categories = await getAllCategories();
-      categoriesGrid.innerHTML = categories
-        .map(cat => `
-          <div class="py-2 hover:bg-gray-100 cursor-pointer" data-category="${cat.name}">
-            ${cat.name}
-          </div>
-        `).join('');
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdown = document.getElementById("dropdown");
+  const categoriesGrid = document.getElementById("categories-grid");
+  const productsMenu = document.getElementById("products-menu");
 
-      categoriesGrid.querySelectorAll('[data-category]').forEach(item => {
-        item.addEventListener('click', e => {
-          const cat = e.target.getAttribute('data-category');
-          window.location.href = `./products.html?category=${encodeURIComponent(cat)}`;
-        });
-      });
-    } catch (err) {
-      console.error('Error loading categories:', err);
-    }
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileGrid = document.getElementById("mobile-grid");
+  const mobileProductsBtn = document.getElementById("mobileProductsBtn");
+  const mobileDropdown = document.getElementById("mobile-dropdown");
+
+  // Load categories for desktop
+  if (dropdown && categoriesGrid && productsMenu) {
+    loadCategories(categoriesGrid);
+
+    productsMenu.addEventListener("mouseenter", () => dropdown.classList.remove("hidden"));
+    productsMenu.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
   }
 
-  await loadCategories();
+  // Toggle mobile menu
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      if (!mobileMenu.classList.contains("hidden") && mobileGrid) {
+        loadCategories(mobileGrid);
+      }
+    });
+  }
 
-  // Dropdown open/close
-  const productsMenu = document.getElementById('products-menu');
-  let isOpen = false;
+  // Toggle mobile products dropdown
+  if (mobileProductsBtn && mobileDropdown) {
+    mobileProductsBtn.addEventListener("click", () => {
+      mobileDropdown.classList.toggle("hidden");
+    });
+  }
 
-  productsMenu.addEventListener('mouseenter', () => {
-    dropdown.classList.remove('hidden');
-  });
-  productsMenu.addEventListener('mouseleave', () => {
-    dropdown.classList.add('hidden');
-  });
+  // Load categories into given element
+  async function loadCategories(target) {
+    const categories = await getAllCategories();
+    target.innerHTML = categories
+      .map(
+        (cat) => `
+          <div class="py-1 cursor-pointer hover:text-blue-500" data-category="${cat}">
+            ${cat}
+          </div>
+        `
+      )
+      .join("");
+
+    target.querySelectorAll("[data-category]").forEach((item) => {
+      item.addEventListener("click", (e) => {
+        const cat = e.currentTarget.getAttribute("data-category");
+        window.location.href = `./products.html?category=${encodeURIComponent(cat)}`;
+      });
+    });
+  }
 });
-
-// productsMenu.addEventListener('mouseenter', () => {
-//   dropdown.classList.remove('hidden');
-//   isOpen = true;
-// });
-// productsMenu.addEventListener('mouseleave', () => {
-//   dropdown.classList.add('hidden');
-//   isOpen = false;
-// });
-// document.addEventListener('click', (e) => {
-//   if (!dropdown.contains(e.target) && !productsMenu.contains(e.target)) {
-//     dropdown.classList.add('hidden');
-//     isOpen = false;
-//   }
-// });
